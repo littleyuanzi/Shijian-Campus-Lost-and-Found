@@ -1,0 +1,9 @@
+{
+  "appId": "cn.shijian.campuslostfound",
+  "appName": "拾见",
+  "webDir": "../mobile_web",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

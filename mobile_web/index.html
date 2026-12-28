@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c332b">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>拾见 · 校园失物招领</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup"><span class="brand-mark">◈</span><div><strong>拾见</strong><small>CAMPUS LOST &amp; FOUND</small></div></div>
+      <button class="icon-button" id="refreshButton" aria-label="刷新">↻</button>
+    </header>
+    <form id="serverForm" class="server-settings" hidden>
+      <label for="serverInput">电脑服务地址</label>
+      <div><input id="serverInput" required placeholder="http://192.168.1.10:8765" autocomplete="off"><button class="primary-action" type="submit">连接</button></div>
+      <p id="connectionMessage" role="status">复制电脑启动窗口显示的手机访问地址。</p>
+    </form>
+
+    <section class="hero-panel">
+      <p class="eyebrow">校园线索网络</p>
+      <h1>让每件失物<br><em>都有线索。</em></h1>
+      <p class="hero-copy">拍下物品，填写你记得的细节。拾见会从近期记录里找出值得核对的候选。</p>
+      <div class="hero-actions"><button class="primary-action" data-action="publish">我丢了东西</button><button class="secondary-action" data-action="publish-found">我捡到了东西</button></div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-heading"><div><p class="eyebrow">QUICK FIND</p><h2>常见物品</h2></div><button class="text-button" id="clearFilter">查看全部</button></div>
+      <div class="category-grid" id="categoryGrid"></div>
+    </section>
+
+    <section class="section-block records-section">
+      <div class="section-heading"><h2 id="recordsHeading">最近线索</h2><div class="segmented" id="directionFilter"><button class="active" data-direction="">全部</button><button data-direction="lost">寻物</button><button data-direction="found">拾获</button></div></div>
+      <div class="filter-row"><input id="searchInput" type="search" placeholder="搜索物品、地点或描述"><select id="daysFilter"><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="">全部时间</option></select></div>
+      <div class="record-list" id="recordList"><div class="loading-line">正在读取近期记录…</div></div>
+    </section>
+    <section class="section-block match-panel" id="matchPanel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">MATCH REVIEW</p><h2 id="matchTitle">智能匹配</h2></div><button class="icon-button" id="closeMatches" aria-label="关闭">×</button></div>
+      <p id="matchStatus" class="form-message" role="status"></p>
+      <div id="matchList"></div>
+    </section>
+
+    <section class="section-block publish-panel" id="publishPanel" hidden>
+      <div class="section-heading"><div><p class="eyebrow">NEW RECORD</p><h2 id="publishHeading">发布记录</h2></div><button class="icon-button" id="closePublish" aria-label="关闭">×</button></div>
+      <form id="publishForm">
+        <label>记录类型<select name="direction"><option value="lost">我丢了东西</option><option value="found">我捡到了东西</option></select></label>
+        <label>物品类别与名称<input required name="title" placeholder="例如：钢笔"></label>
+        <div class="two-fields"><label>主要颜色<input name="color" placeholder="例如：白色"></label><label>校区<select name="campus"><option>北校区</option><option>南校区</option><option>东校区</option><option>其他</option></select></label></div>
+        <label>补充描述<textarea required name="description" placeholder="品牌、型号、外观和其他线索"></textarea></label>
+        <div class="two-fields"><label>具体地点（选填）<input name="location" placeholder="例如：图书馆一层"></label><label>显著特征（选填）<input name="distinctive" placeholder="挂件、划痕、保护壳"></label></div>
+        <div class="two-fields"><label>时间<input required type="datetime-local" name="happened_at"></label><label>联系方式<input required name="contact" placeholder="双方确认后展示"></label></div>
+        <div class="upload-label">
+          <label>从相册选择照片（选填）<input type="file" accept="image/*" name="image"></label>
+          <label>拍照上传（选填）<input type="file" accept="image/*" capture="environment" name="camera"></label>
+        </div>
+        <input type="hidden" name="extraction_id">
+        <button class="secondary-action wide" type="button" id="extractButton">AI 识别物品特征</button>
+        <p id="extractMessage" class="form-message" role="status"></p>
+        <button class="primary-action wide" type="submit">发布并查找匹配</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <nav class="bottom-nav"><button class="active" data-tab="home"><span>⌂</span>首页</button><button data-tab="publish"><span>＋</span>发布</button><button data-tab="records"><span>⌕</span>匹配</button><button data-tab="mine"><span>◉</span>我的</button></nav>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
